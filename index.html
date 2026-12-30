@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LolloGpx ora è LolloTrek</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10231c;color:#fff;font:17px/1.5 system-ui,sans-serif;padding:20px}
+main{max-width:520px;margin:0 auto;text-align:center}
+img{width:96px;height:96px;border-radius:22px}
+h1{font-size:25px;line-height:1.25}
+a.vai,a.apk{display:block;margin:12px 0;padding:15px;border-radius:14px;text-decoration:none;font-weight:700}
+a.vai{background:#f2a007;color:#10231c;font-size:19px}
+a.apk{border:2px solid #81c784;color:#fff}
+section{text-align:left;background:#1c3a2e;border-radius:14px;padding:4px 16px;margin:14px 0}
+h2{font-size:18px}
+button{background:none;border:0;color:#81c784;font:inherit;text-decoration:underline;min-height:44px}
+footer{font-size:13px;opacity:.7;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<img src="logo-lollo.webp" alt="">
+<h1>LolloGpx ora si chiama LolloTrek</h1>
+<p>Questo indirizzo non viene più aggiornato.</p>
+<a class="vai" href="https://baudinolorenzo73.github.io/LolloTrek/">Apri LolloTrek</a>
+<p id="conto"><span></span><br><button type="button" id="resta">Resta qui e leggi</button></p>
+<section>
+<h2>Se usi l'app dal browser</h2>
+<p>Apri LolloTrek e installala di nuovo (menu del browser, «Installa app»). Nello stesso browser dovresti ritrovare le tue tracce: controlla in Libreria. Poi togli la vecchia icona, <b>senza cancellare i dati del sito</b>.</p>
+</section>
+<section>
+<h2>Se hai l'app Android (APK)</h2>
+<p>1. Nella vecchia app fai un <b>Backup JSON completo</b>.<br>
+2. Installa LolloTrek: si affianca alla vecchia.<br>
+3. In LolloTrek scegli <b>Ripristina</b> e prendi il backup.<br>
+4. Controlla le tracce, ricarica le carte e le zone senza rete. Solo dopo togli la vecchia app.</p>
+<a class="apk" href="https://github.com/baudinolorenzo73/LolloTrek/releases/latest">Scarica l'app Android</a>
+</section>
+<footer>by Lollo ®2026</footer>
+</main>
+<script>
+(function(){
+  var n=20,p=document.querySelector('#conto span'),t;
+  function scrivi(){p.textContent='Ti porto su LolloTrek tra '+n+' secondi.'}
+  scrivi();
+  t=setInterval(function(){if(--n<=0){clearInterval(t);location.replace('https://baudinolorenzo73.github.io/LolloTrek/')}else scrivi()},1000);
+  document.getElementById('resta').onclick=function(){clearInterval(t);document.getElementById('conto').remove()};
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){});
+})();
+</script>
+</body>
+</html>
